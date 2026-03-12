@@ -1,13 +1,46 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+import java.util.Scanner;
+import java.util.Random;
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+public class HighorLow {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        Random generator = new Random();
+
+        int randomNumber = generator.nextInt(10) + 1;
+        int guess = 0;
+        String trash = "";
+        boolean done = false;
+
+        do {
+            System.out.print("Guess a number between 1 and 10: ");
+            if (in.hasNextInt()) {
+                guess = in.nextInt();
+                in.nextLine();
+                if (guess >= 1 && guess <= 10) {
+                    done = true;
+                }
+                else {
+                    System.out.println("Your guess must be between 1 and 10!");
+                }
+            }
+            else {
+                trash = in.nextLine();
+                System.out.println("Invalid input: " + trash);
+                System.out.println("Please enter a valid number!");
+            }
+        } while (!done);
+
+        System.out.println("The number was: " + randomNumber);
+        if (guess == randomNumber) {
+            System.out.println("On the money!");
+        }
+        else if (guess > randomNumber) {
+            System.out.println("Too high!");
+        }
+        else {
+            System.out.println("Too low!");
+        }
+
+        in.close();
+    }
 }
